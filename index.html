@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestureAI - Smart Hand Control</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fas fa-hand-paper"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Able Sign</h1>
+            <p>Smart Excavater Control</p>
+          </div>
+        </div>
+        <div class="status">
+          <div class="status-indicator" id="statusIndicator">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">Ready</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="workspace">
+        <!-- Control Panel -->
+        <aside class="control-panel">
+          <div class="panel-header">
+            <h2>Controls</h2>
+            <div class="stats">
+              <div class="stat">
+                <i class="fas fa-eye"></i>
+                <span id="detectionCount">0</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-clock"></i>
+                <span id="fpsCounter">0 FPS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="action-section">
+            <button id="start" class="action-btn primary">
+              <div class="btn-icon">
+                <i class="fas fa-play"></i>
+              </div>
+              <div class="btn-text">
+                <span class="btn-title">Start Detection</span>
+                <span class="btn-subtitle">Begin gesture recognition</span>
+              </div>
+            </button>
+            <button id="stop" class="action-btn secondary" style="display: none;">
+              <div class="btn-icon">
+                <i class="fas fa-stop"></i>
+              </div>
+              <div class="btn-text">
+                <span class="btn-title">Stop Detection</span>
+                <span class="btn-subtitle">Pause recognition</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Gesture Guide -->
+          <div class="gesture-guide">
+            <h3>Gesture Guide</h3>
+            <div class="gesture-categories">
+              <!-- Movement -->
+              <div class="category">
+                <h4>Movement</h4>
+                <div class="gesture-list">
+                  <div class="gesture-item">
+                    <div class="gesture-icon">👆</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">L</span>
+                      <span class="gesture-action">Forward</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">👋</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">N</span>
+                      <span class="gesture-action">Backward</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">👈</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">G/H</span>
+                      <span class="gesture-action">Left</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">👉</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">A/D</span>
+                      <span class="gesture-action">Right</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Control -->
+              <div class="category">
+                <h4>Control</h4>
+                <div class="gesture-list">
+                  <div class="gesture-item">
+                    <div class="gesture-icon">✋</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">K/S</span>
+                      <span class="gesture-action">Stop</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">✊</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">W</span>
+                      <span class="gesture-action">Close</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">🖐️</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">O</span>
+                      <span class="gesture-action">Open</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rotation -->
+              <div class="category">
+                <h4>Rotation</h4>
+                <div class="gesture-list">
+                  <div class="gesture-item">
+                    <div class="gesture-icon">↩️</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">X</span>
+                      <span class="gesture-action">Left</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">↪️</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">Y</span>
+                      <span class="gesture-action">Right</span>
+                    </div>
+                  </div>
+                  <div class="gesture-item">
+                    <div class="gesture-icon">👌</div>
+                    <div class="gesture-details">
+                      <span class="gesture-name">E</span>
+                      <span class="gesture-action">Center</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Camera View -->
+        <section class="camera-view">
+          <div class="view-header">
+            <h2>Live Camera</h2>
+            <div class="view-controls">
+              <div class="quality-badge">
+                <i class="fas fa-video"></i>
+                <span>HD</span>
+              </div>
+              <div class="connection-status" id="connectionStatus">
+                <i class="fas fa-wifi"></i>
+                <span>Connected</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="camera-container">
+            <div class="video-frame" id="wrapper">
+              <video id="video" width="640" height="480" autoplay muted></video>
+    <canvas id="canvas" width="640" height="480"></canvas>
+              <div class="detection-overlay">
+                <div class="detection-info">
+                  <div class="detection-count" id="detectionCountOverlay">0 Detections</div>
+                  <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceBar"></div>
+                    <span class="confidence-text" id="confidenceText">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 GestureAI. Powered by YOLO & FastAPI</p>
+    </footer>
+  </div>
+
+  <script>
+    // DOM Elements
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const startBtn = document.getElementById("start");
+    const stopBtn = document.getElementById("stop");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const detectionCount = document.getElementById("detectionCount");
+    const detectionCountOverlay = document.getElementById("detectionCountOverlay");
+    const fpsCounter = document.getElementById("fpsCounter");
+    const confidenceBar = document.getElementById("confidenceBar");
+    const confidenceText = document.getElementById("confidenceText");
+    const connectionStatus = document.getElementById("connectionStatus");
+    
+    // State
+    let streaming = false;
+    let frameCount = 0;
+    let lastTime = Date.now();
+    let fps = 0;
+
+    // Update status
+    function updateStatus(status, isActive = false) {
+      statusText.textContent = status;
+      statusDot.className = `status-dot ${isActive ? 'active' : ''}`;
+    }
+
+    // Update detection count
+    function updateDetectionCount(count) {
+      detectionCount.textContent = count;
+      detectionCountOverlay.textContent = `${count} Detection${count !== 1 ? 's' : ''}`;
+    }
+
+    // Update FPS
+    function updateFPS() {
+      frameCount++;
+      const now = Date.now();
+      if (now - lastTime >= 1000) {
+        fps = Math.round((frameCount * 1000) / (now - lastTime));
+        fpsCounter.textContent = `${fps} FPS`;
+        frameCount = 0;
+        lastTime = now;
+      }
+    }
+
+    // Update confidence
+    function updateConfidence(confidence) {
+      const percentage = Math.round(confidence * 100);
+      confidenceBar.style.width = `${percentage}%`;
+      confidenceText.textContent = `${percentage}%`;
+    }
+
+    // Update connection status
+    function updateConnectionStatus(connected) {
+      const icon = connectionStatus.querySelector('i');
+      const text = connectionStatus.querySelector('span');
+      if (connected) {
+        icon.className = 'fas fa-wifi';
+        text.textContent = 'Connected';
+        connectionStatus.className = 'connection-status connected';
+      } else {
+        icon.className = 'fas fa-wifi-slash';
+        text.textContent = 'Disconnected';
+        connectionStatus.className = 'connection-status disconnected';
+      }
+    }
+
+    // Camera access
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => { 
+        video.srcObject = stream; 
+        updateStatus("Ready", true);
+        updateConnectionStatus(true);
+      })
+      .catch(err => {
+        console.error("Camera error:", err);
+        updateStatus("Camera Error", false);
+        updateConnectionStatus(false);
+      });
+
+    // Start button event
+    startBtn.addEventListener("click", () => {
+      if (streaming) return;
+      streaming = true;
+      startBtn.style.display = "none";
+      stopBtn.style.display = "flex";
+      updateStatus("Detecting", true);
+      sendFrames();
+    });
+
+    // Stop button event
+    stopBtn.addEventListener("click", () => {
+      streaming = false;
+      startBtn.style.display = "flex";
+      stopBtn.style.display = "none";
+      updateStatus("Ready", false);
+      updateDetectionCount(0);
+      updateConfidence(0);
+    });
+
+    function sendFrames() {
+      if (!streaming) return;
+
+      // Update FPS
+      updateFPS();
+
+      // Draw current video frame into canvas
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const frame = canvas.toDataURL("image/jpeg");
+
+      fetch("http://127.0.0.1:5000/process", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: frame })
+      })
+      .then(res => res.json())
+      .then(data => {
+        // Redraw clean frame
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        // Draw detections
+        let maxConfidence = 0;
+        data.detections.forEach(det => {
+          ctx.strokeStyle = "#00ff88";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(det.x1, det.y1, det.x2 - det.x1, det.y2 - det.y1);
+
+          ctx.fillStyle = "#00ff88";
+          ctx.font = "bold 16px Inter, sans-serif";
+          ctx.fillText(`${det.class} (${det.confidence})`, det.x1 + 4, det.y1 + 20);
+          
+          // Track highest confidence
+          if (det.confidence > maxConfidence) {
+            maxConfidence = det.confidence;
+          }
+        });
+
+        // Update UI
+        updateDetectionCount(data.detections.length);
+        updateConfidence(maxConfidence);
+        updateConnectionStatus(true);
+      })
+      .catch(err => {
+        console.error("Send error:", err);
+        updateStatus("Connection Error", false);
+        updateConnectionStatus(false);
+      });
+
+      setTimeout(sendFrames, 500); // ~2 fps
+    }
+  </script>
+</body>
+</html>
