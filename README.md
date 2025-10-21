@@ -4,8 +4,7 @@
 
 ### 🧠 Tech Stack
 
-<img src="https://skillicons.dev/icons?i=python,flask,arduino,html,css,js" height="50">  <img src="https://raw.githubusercontent.com/ultralytics/assets/main/logo/ultralytics-black.svg" height="45">  <img src="https://raw.githubusercontent.com/ultralytics/assets/main/logo/yolo.svg" height="45">
-
+<img src="https://skillicons.dev/icons?i=python,flask,arduino,html,css,js" height="50">  <img src="assets/ultralytics.svg" height="45"> 
 </div>
 
 ---
